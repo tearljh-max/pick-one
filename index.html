@@ -1352,7 +1352,7 @@ const CH2 = [
 ];
 
 function CH3() { return [
-  { ch: '3장', t: '연애 금지' }, { at: '33일째 밤 9시, 거실' }, { img: 'two' }, { bgm: 'morning' },
+  { ch: '3장', t: '연애 금지' }, { at: '33일째 밤 9시, 거실' }, { img: 'p_living' }, { bgm: 'morning' },
   ['n', '아현이 술 대신 식혜를 돌리며 선언했다. 진실 게임을 하자고. 빈 병이 돌았다.'],
   { go: (s) => { const k = best(s), o = best(s, KEYS.filter((x) => x !== k)); return [
     ['n', '병이 멈췄다. 나였다. 다섯 명이 동시에 몸을 앞으로 기울였다.'],
@@ -1603,9 +1603,6 @@ const END = {
     ['n', '가방이 올 때보다 무거웠다. 아현이 딸기를 넣어둔 걸 나중에 알았다.'], ['yura', '슬리퍼는 가져가요. 어차피 도경 씨 거로 산 거라.'],
     ['n', '대문이 닫혔다. 내일 아침엔 다들 뭘 먹을까. 그게 제일 먼저 궁금했다.'] ] },
 };
-
-const NO = new Set(["ahyun","hyewon_night","ahyun_hair","yura_garden","kitchen_vote","p_room_yui","p_room_ahyun","p_room_hyewon","p_room_sujin","p_room_yura","hyewon_tent","hyewon_dress","sujin_airport","sujin_river","ahyun_arcade","ahyun_bus","yui_museum","yui_library","sujin_car","ahyun_karaoke","ahyun_kimchi","yui_pottery","yui_bike","yura_dance","yura_car","yura_hospital","hyewon_xmas","sujin_xmas","ahyun_xmas","yui_xmas","yura_xmas","p_xmas"]);
-for (const k in EV) EV[k] = EV[k].filter((e) => !e.r.some((x) => NO.has(x.img)));
 if (typeof module !== 'undefined') module.exports = { STORY, END, CAST, WHO, EV, ROOM, GOAL, KEYS, votesOf };
 
 const $ = (i) => document.getElementById(i);
