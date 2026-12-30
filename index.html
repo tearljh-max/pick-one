@@ -1,0 +1,640 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>한 명만 고르라고?</title>
+<meta property="og:type" content="website">
+<meta property="og:title" content="한 명만 고르라고?">
+<meta property="og:description" content="하숙집에 여자 다섯, 남자는 나 하나.">
+<meta property="og:url" content="https://tearljh-max.github.io/pick-one/">
+<meta property="og:image" content="https://tearljh-max.github.io/pick-one/img/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+
+<meta name="claude:search" content="연애 선택형 이야기 게임(미연시) 1장. 주인공 이름을 정하고 연희동 하숙집에서 다섯 사람을 만나, 말과 아침 메뉴를 골라 마음을 얻는다. 화면 가득한 인물 사진, 이벤트 영상과 배경음악, 선택마다 바뀌는 표정, 결말 여섯 개. 비주얼 노벨, 연애 시뮬레이션.">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link href="https://fonts.googleapis.com/css2?family=Gothic+A1:wght@600;700;900&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%}
+body{margin:0;color-scheme:light;background:#1d1512;color:#2a201c;font:600 18px/1.6 "Gothic A1","Malgun Gothic",sans-serif;word-break:keep-all;overflow:hidden}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;min-height:44px}
+button:focus-visible,#talk:focus-visible{outline:2px solid #fff;outline-offset:2px}
+[hidden]{display:none!important}
+.pen,h1,h2,.go{font-weight:900}
+#wide{position:fixed;inset:-60px;width:calc(100% + 120px);height:calc(100% + 120px);object-fit:cover;filter:blur(40px) brightness(.5)}
+#game,#title{position:fixed;inset:0;margin:auto;max-width:max(420px,60vh);overflow:hidden;background:#1d1512}
+#game>img,#vid{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 30%}
+#vid{opacity:0}#vid.on{opacity:1}
+#old{animation:out .45s forwards}@keyframes out{to{opacity:0}}
+#dark{position:absolute;inset:0;background:#120c0a;opacity:0;pointer-events:none}
+#dark.go{animation:dark 1.1s}@keyframes dark{0%,45%{opacity:1}100%{opacity:0}}
+#at{position:absolute;left:18px;top:calc(16px + env(safe-area-inset-top));margin:0;color:#fff;font-size:17px;line-height:1.4;text-shadow:0 1px 5px #000c,0 0 2px #000a;pointer-events:none;max-width:calc(100% - 200px)}
+#bar{position:absolute;right:8px;top:calc(6px + env(safe-area-inset-top));display:flex}
+#bar button{width:44px;color:#fff;filter:drop-shadow(0 1px 3px #000b)}#bar svg{width:24px;height:24px;display:block;margin:auto;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+#bar .off{opacity:.45}
+#pop{position:absolute;right:16px;top:calc(62px + env(safe-area-inset-top));display:grid;justify-items:end;pointer-events:none;font-size:19px;line-height:1.2;color:#fff;text-shadow:0 1px 5px #000c}
+#pop span{animation:pop 2.2s forwards}#pop b{color:#ff5c80}
+@keyframes pop{0%{opacity:0;transform:translateY(10px)}15%,75%{opacity:1;transform:none}100%{opacity:0;transform:translateY(-8px)}}
+#low{position:absolute;left:0;right:0;bottom:0;padding:90px 12px calc(14px + env(safe-area-inset-bottom));background:linear-gradient(transparent,#120c0a99 60%)}
+#talk{position:relative;background:#1f1613d9;border:1px solid #ffffff3d;outline:1px solid #1f1613d9;border-radius:4px;color:#fff;padding:24px 18px 14px;min-height:142px;cursor:pointer}
+#name{position:absolute;left:4px;top:-35px;font-size:23px;line-height:1.3;text-shadow:0 1px 4px #000,0 0 3px #000}
+#box{font-size:18px;font-weight:700;white-space:pre-wrap}
+#talk.n #box{color:#e9dcd2}
+#more{position:absolute;right:14px;bottom:8px;width:0;height:0;border:6px solid transparent;border-top:8px solid #fff;border-bottom:0;animation:bob 1s infinite alternate}@keyframes bob{to{transform:translateY(4px)}}
+#picks{display:grid;gap:9px;padding:0 4px 8px}
+#picks button{font-weight:700;background:#fbf6eaf2;color:#2a201c;padding:11px 16px;border-radius:3px;text-align:center;line-height:1.4;box-shadow:0 2px 8px #0006}
+#picks button:nth-child(even){transform:rotate(-.35deg)}#picks button:hover,#picks button:active{background:#fff}
+#title:not([hidden]){display:flex;flex-direction:column;color:#fff;overflow-y:auto}
+#title>div:last-child{padding:8px 18px calc(18px + env(safe-area-inset-bottom))}
+#note{padding:13px 8px 12px;text-align:center}
+.row{position:relative;flex:1 0 120px}
+.row img{position:absolute;top:0;height:100%;object-fit:cover}
+.row img:nth-child(1){left:0;width:54%;object-position:50% 23%;clip-path:polygon(0 0,100% 0,85% 100%,0 100%)}
+.row img:nth-child(2){left:47.5%;width:52.5%;object-position:50% 12%;clip-path:polygon(14% 0,100% 0,100% 100%,0 100%)}
+.b img:nth-child(1){width:36%;object-position:50% 16%;clip-path:polygon(0 0,80% 0,100% 100%,0 100%)}
+.b img:nth-child(2){left:30%;width:40%;object-position:50% 31%;clip-path:polygon(0 0,82% 0,100% 100%,17.5% 100%)}
+.b img:nth-child(3){left:64%;width:36%;object-position:50% 14%;clip-path:polygon(0 0,100% 0,100% 100%,19.5% 100%)}
+h1{font-size:clamp(34px,11.2vw,46px);line-height:1.15;letter-spacing:-.03em;margin:0 0 4px;text-shadow:0 2px 14px #0009}#note p{font-weight:700;font-size:16.5px;line-height:1.5;margin:0;color:#fff}
+form{display:flex;gap:8px;margin:0 0 12px}.ok{flex:none;padding:0 22px;border-radius:4px;background:#fbf6ea;color:#2a201c;font-weight:900}
+input{font:inherit;color:#fff;background:#0003;border:0;border-bottom:2px solid #fff;flex:1;min-height:44px;padding:0 6px;border-radius:0}input::placeholder{color:#ffffffa8}input:focus{outline:0;border-color:#fff}
+#names{display:flex;justify-content:space-between;margin:0 0 8px}#names button{min-height:40px;padding:0 7px;font-size:14.5px;color:#ffffffa6}#names .on{color:#fff;font-weight:900;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:6px}
+.go{display:block;width:100%;min-height:54px;font-size:19px;background:#fbf6ea;color:#2a201c;border-radius:4px}.sub{display:block;width:100%;color:inherit;margin-top:4px}
+dialog{border:0;border-radius:4px;padding:24px 20px 16px;width:min(430px,92vw);max-height:86dvh;overflow:auto;color:#2a201c;background:#fdfaf0}
+dialog button:focus-visible{outline-color:#2a201c}dialog .go{background:#2a201c;color:#fff}
+dialog::backdrop{background:#120c0ab8}
+h2{font-size:28px;line-height:1.25;margin:0 0 10px}
+.who{display:grid;grid-template-columns:62px 1fr;gap:12px;align-items:center;padding:7px 0}
+.who img{width:62px;height:74px;object-fit:cover;border:3px solid #fff;box-shadow:0 1px 5px #0005;transform:rotate(-2deg)}
+.who small{font-size:15px;color:#6b5c54}.who div{line-height:1.35}.who i{font-style:normal;color:#d92e55;letter-spacing:2px}.who .pen{font-weight:700;font-size:15.5px;line-height:1.4;display:block}
+.log{padding:6px 0;line-height:1.5}.log b{margin-right:8px}.log.me{color:#8a2f4a}
+#ends{margin:6px 0 14px;padding:0;list-style:none;font-weight:700;font-size:17px;line-height:34px}#ends li:not(.got){color:#a2968c}
+@media(max-height:720px){#note{padding:9px 8px 8px}#title>div:last-child{padding:4px 18px 6px}#names,form{margin-bottom:8px}.go{min-height:48px}}
+@media(max-height:600px){#talk{min-height:112px;padding-top:20px}#picks{gap:6px}#picks button{padding:6px 12px}}
+@media(prefers-reduced-motion:reduce){#old,#dark.go,#more{animation:none}#old{opacity:0}}
+</style>
+</head>
+<body>
+<img id="wide" src="img/two.jpg" alt="">
+<main id="game" hidden>
+  <img id="pic" alt=""><video id="vid" playsinline preload="auto"></video>
+  <div id="dark"></div>
+  <p id="at" class="pen"></p>
+  <div id="pop" class="pen" aria-live="polite"></div>
+  <div id="bar">
+    <button id="fullB" aria-label="전체 화면 켜고 끄기" hidden><svg viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
+    <button id="undo" aria-label="한 줄 뒤로"><svg viewBox="0 0 24 24"><path d="M9 6 4 11l5 5M4 11h10a5 5 0 0 1 0 10h-3"/></svg></button>
+    <button id="snd" aria-label="소리 켜고 끄기"><svg viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9zM16.5 9a4 4 0 0 1 0 6M19 6.500a8 8 0 0 1 0 11"/></svg></button>
+    <button id="memoB" aria-label="수첩 보기"><svg viewBox="0 0 24 24"><path d="M6 3h13v18H6zM3.500 7H8M3.500 12H8M3.500 17H8M11 8h5M11 12h5"/></svg></button>
+  </div>
+  <div id="low">
+    <div id="picks" hidden></div>
+    <div id="talk" role="button" tabindex="0"><div id="name" class="pen"></div><div id="box" aria-live="polite"></div><i id="more"></i></div>
+  </div>
+</main>
+
+<section id="title">
+  <div class="row" role="img" aria-label="하숙집에 사는 아현과 유라"><img src="img/five_ahyun.jpg" alt=""><img src="img/five_yura.jpg" alt=""></div>
+  <div id="note" class="pen"><h1>한 명만 고르라고?</h1><p>하숙집에 여자 다섯, 남자는 나 하나.</p></div>
+  <div class="row b" role="img" aria-label="하숙집에 사는 혜원, 수진, 유이"><img src="img/five_hyewon.jpg" alt=""><img src="img/five_sujin.jpg" alt=""><img src="img/five_yui.jpg" alt=""></div>
+  <div>
+    <div id="names" role="group" aria-label="내 이름 고르기"></div>
+    <form id="nameF" hidden><input id="myName" maxlength="6" autocomplete="off" aria-label="내 이름 직접 입력" placeholder="내 이름을 적어주세요"><button class="ok">확정</button></form>
+    <button class="go" id="cont" hidden>이어서 하기</button>
+    <button class="go" id="start">벨을 누른다</button>
+  </div>
+</section>
+
+<dialog id="dlg"><div id="dlgIn"></div><button class="sub" id="close">덮기</button></dialog>
+<dialog id="fin"><h2 id="finT"></h2><p id="finP"></p><ul id="ends" class="pen"></ul><button class="go" id="last">마지막 선택으로 돌아가기</button><button class="sub" id="again">처음부터</button></dialog>
+
+<script>
+{
+// 한 명만 고르라고? 1장 (옛 제목: 월세 대신 아침밥)
+// ['사람','글'] 대사 | {at:'언제·어디'} | {img:'사진'} | {bgm:'곡'} | {v:'영상'} | {c:[선택지]} | {go:함수}
+// 선택지: {t:'글', h:{사람:점수}, r:[이어지는 줄]}
+const WHO = { n: '', do: '도경', yura: '유라', sujin: '수진', hyewon: '혜원', ahyun: '아현', yui: '유이' };
+const CAST = {
+  hyewon: { name: '민혜원', job: '필라테스 강사, 28', memo: '아침 안 먹는다고 함. 진짜?' },
+  sujin: { name: '한수진', job: '승무원, 29', memo: '사흘 나갔다 하루 들어옴' },
+  ahyun: { name: '윤아현', job: '인터넷 방송, 27', memo: '동갑. 벌써 말 놓음' },
+  yui: { name: '강유이', job: '미대생, 23', memo: '사람을 너무 빤히 봄' },
+  yura: { name: '차유라', job: '모델 겸 집주인, 31', memo: '웃는데 속을 모르겠음' },
+};
+
+const DATE = {
+  hyewon: { t: '혜원이랑 저녁 장보기', h: { hyewon: 1 }, r: [
+    { at: '수요일 저녁 6시 10분, 시장 골목' }, { img: 'hyewon_ev' }, { bgm: 'morning' },
+    ['hyewon', '감시하러 온 거예요. 달걀 어떤 거 사는지.'],
+    ['do', '수업은요?'],
+    ['hyewon', '마침 끝났어요. 마침.'],
+    ['n', '마침이라기엔 숨이 찼다. 뛰어온 것 같았다. 말하지 않기로 했다.'],
+    ['n', '그때 뒤에서 짐수레가 덜컹거리며 달려왔다.'],
+    { c: [
+      { t: '손목을 잡아 확 당긴다', h: { hyewon: 2 }, r: [
+        ['n', '생각보다 몸이 먼저 움직였다.'], { bgm: 'flutter' }, { v: 'hyewon' },
+        ['n', '수레는 벌써 지나갔는데, 둘 다 안 움직였다. 섬유유연제 냄새가 났다.'],
+        { img: 'hyewon_shy' }, ['hyewon', '…손.'], ['do', '아. 죄송해요.'],
+        ['hyewon', '아니, 놓으라는 게 아니라. …맥박 되게 빠르시네요.'] ] },
+      { t: '몸으로 수레를 막아선다', h: { hyewon: 2 }, r: [
+        ['n', '수레가 허리를 툭 치고 지나갔다. 꽤 아팠다.'], { v: 'hyewon' },
+        { img: 'hyewon_pout' }, ['hyewon', '왜 거길 막아요? 피하면 되잖아요, 피하면.'],
+        ['hyewon', '돌아봐요. 허리 보게. …저 이런 거 직업이에요. 가만히 있어요.'],
+        ['n', '등 뒤에 선 그 애 숨이 목덜미에 닿았다. 가만히 있기가 제일 어려웠다.'] ] },
+      { t: '"수레요!" 하고 소리친다', h: { hyewon: 1 }, r: [
+        ['n', '시장 사람 열두 명이 동시에 돌아봤다.'], { v: 'hyewon' },
+        { img: 'hyewon_laugh' }, ['hyewon', '아 진짜, 목청이. 푸흡.'],
+        ['n', '웃는 건 처음 봤다. 본인도 놀랐는지 바로 정색했다.'] ] },
+    ] },
+    ['n', '파 가게 할머니가 우리를 번갈아 보더니 한 단을 더 얹어줬다. "신혼이면 많이 먹어야지."'],
+    { c: [
+      { t: '"감사합니다" 하고 받는다', h: { hyewon: 1 }, r: [
+        { img: 'hyewon_shy' }, ['hyewon', '왜 아니라고 안 해요?'], ['do', '혜원 씨도 안 했잖아요.'],
+        ['hyewon', '…파 한 단에 얼만데요, 요즘.'] ] },
+      { t: '"저희 그런 사이 아니에요"', h: {}, r: [
+        { img: 'hyewon_pout' }, ['hyewon', '맞아요. 아니에요.'], ['n', '집에 올 때까지 세 걸음 앞에서 걸었다. 파는 자기가 들고.'] ] },
+      { t: '혜원 얼굴을 슬쩍 본다', h: { hyewon: 2 }, r: [
+        { img: 'hyewon_shy' }, ['n', '귀 끝까지 빨갰다.'], ['hyewon', '추워서 그래요. 뭘 봐요.'], ['n', '10월인데.'] ] },
+    ] },
+  ] },
+  sujin: { t: '비 오는데, 수진 마중', h: { sujin: 1 }, r: [
+    { at: '수요일 밤 10시 40분, 정류장' }, { img: 'sujin_ev' }, { bgm: 'rain' },
+    ['n', '비 예보가 없던 날이었다. 우산을 집어 들고 뛰었다.'],
+    ['sujin', '어? 도경 씨. 여기까지 왜….'],
+    ['n', '제복 위에 코트만 걸치고 있었다. 하루 종일 웃다 온 얼굴이었다.'],
+    { v: 'sujin' },
+    ['n', '우산 하나에 두 명. 빗소리 때문에 가까이 말해야 했다.'],
+    { c: [
+      { t: '우산을 수진 쪽으로 기울인다', h: { sujin: 2 }, r: [
+        ['n', '집 앞에 와서야 들켰다. 왼쪽 어깨가 흠뻑 젖어 있었다.'],
+        { img: 'sujin_pout' }, ['sujin', '이게 뭐야, 다 젖었잖아. 바보예요?'],
+        ['n', '손수건으로 어깨를 꾹꾹 눌러줬다. 한참. 다 마른 것 같은데도.'] ] },
+      { t: '"더 붙으세요. 젖어요"', h: { sujin: 2 }, r: [
+        { img: 'sujin_shy' }, { bgm: 'flutter' }, ['n', '수진이 내 팔을 잡았다. 잡는 척이 아니라 진짜로.'],
+        ['sujin', '이런 말은 원래 제가 하는데. 손님들한테.'],
+        ['sujin', '듣는 쪽은 이런 기분이구나.'] ] },
+      { t: '우산을 하나 더 꺼낸다', h: { sujin: 1 }, r: [
+        { img: 'sujin_laugh' }, ['sujin', '두 개 가져왔어요? 준비성 좋다, 진짜.'],
+        ['sujin', '…눈치는 좀 없고.'], ['do', '네?'], ['sujin', '아무것도 아니에요. 가요.'] ] },
+    ] },
+    ['sujin', '저 모레 또 나가요. 토요일 새벽에 와요.'],
+    { c: [
+      { t: '"한 그릇 남겨둘게요"', h: { sujin: 2 }, r: [
+        { img: 'sujin_shy' }, ['sujin', '그거 은근히 반칙인 거 알아요?'], ['n', '무슨 말인지 묻기 전에 먼저 들어가 버렸다.'] ] },
+      { t: '"조심히 다녀오세요"', h: { sujin: 1 }, r: [
+        { img: 'sujin_laugh' }, ['sujin', '네, 기장님.'], ['n', '거수경례까지 하고 웃었다. 피곤한 얼굴이 조금 풀렸다.'] ] },
+      { t: '"그럼 토요일은 5인분만 할까요?"', h: {}, r: [
+        { img: 'sujin_pout' }, ['sujin', '온다니까요, 토요일에. 6인분이에요.'] ] },
+    ] },
+  ] },
+  ahyun: { t: '아현이 부탁 들어주기', h: { ahyun: 1 }, r: [
+    { at: '수요일 밤 11시, 부엌' }, { img: 'ahyun_ev' }, { bgm: 'morning' },
+    ['ahyun', '야, 나 사고 쳤어.'],
+    ['ahyun', '전 남친이 자꾸 전화해서 남자친구 생겼다 그랬거든? 근데 목소리 들려달래.'],
+    ['do', '그래서?'],
+    ['ahyun', '그래서 너 딸기 먹을래?'],
+    { v: 'ahyun' },
+    ['n', '전화가 울린다. 식탁 너머로 몸을 숙인 아현이 너무 가깝다.'],
+    { c: [
+      { t: '전화를 받는다. "네, 남자친구인데요"', h: { ahyun: 2 }, r: [
+        ['do', '아현이 지금 밥 먹어요. 앞으로 저한테 거세요.'], ['n', '뚝.'],
+        { img: 'ahyun_shy' }, { bgm: 'flutter' }, ['ahyun', '…와.'], ['ahyun', '야, 너 방금 그거 연기야? 연기지?'],
+        ['do', '네가 시켰잖아.'], ['ahyun', '아니 근데 너무 잘하니까. 기분 이상하게.'] ] },
+      { t: '"네가 직접 말해. 옆에 있을게"', h: { ahyun: 2 }, r: [
+        ['n', '아현이 내 소매를 꽉 잡고 전화를 받았다.'], ['ahyun', '나 너 싫어. 진짜로. 끊는다.'],
+        { img: 'ahyun_laugh' }, ['ahyun', '했다! 봤어? 봤지? 와, 손 떨려. 만져봐, 진짜 떨려.'],
+        ['n', '정말 떨고 있었다. 손을 뺄 타이밍을 둘 다 놓쳤다.'] ] },
+      { t: '못 들은 척 딸기만 먹는다', h: {}, r: [
+        { img: 'ahyun_pout' }, ['ahyun', '맛있냐? 어? 맛있어?'], ['ahyun', '그거 한 팩에 만 이천 원이야. 토해내.'] ] },
+    ] },
+    ['ahyun', '자. 출연료.'],
+    ['n', '아현이 제일 큰 딸기를 내 입 앞에 들이밀었다.'],
+    { c: [
+      { t: '그대로 받아먹는다', h: { ahyun: 2 }, r: [
+        { img: 'ahyun_shy' }, ['ahyun', '아니, 손으로 받으라고….'], ['n', '자기가 내밀어 놓고 자기가 고개를 돌렸다.'] ] },
+      { t: '손으로 받는다', h: { ahyun: 1 }, r: [
+        { img: 'ahyun_laugh' }, ['ahyun', '쫄았네. 쫄았어.'] ] },
+      { t: '뺏어서 아현 입에 넣어준다', h: { ahyun: 2 }, r: [
+        { img: 'ahyun_shy' }, ['ahyun', '읍.'], ['n', '방송에서 하루 다섯 시간을 떠드는 애가, 10초 동안 말이 없었다.'] ] },
+    ] },
+  ] },
+  yui: { t: '유이 그림 모델 해주기', h: { yui: 1 }, r: [
+    { at: '수요일 오후 5시 30분, 유이 방' }, { img: 'yui_ev' }, { bgm: 'morning' },
+    ['yui', '3분만요. 움직이면 안 돼요. 숨은 쉬어도 되고요.'],
+    ['n', '그림 그리는 줄 알았는데 연필은 안 움직이고 눈만 움직인다.'],
+    ['do', '…안 그려?'],
+    ['yui', '관찰 중이에요. 관찰이 8할이거든요.'],
+    { v: 'yui' },
+    { c: [
+      { t: '똑같이 빤히 마주 본다', h: { yui: 2 }, r: [
+        { bgm: 'flutter' }, ['n', '하나, 둘, 셋, 넷.'], { img: 'yui_shy' }, ['yui', '아, 그, 모델이 화가를 보면 어떡해요.'],
+        ['do', '관찰 중인데.'], ['yui', '…하지 마세요. 저 이거 틀렸잖아요, 코.'] ] },
+      { t: '웃음을 참다가 터진다', h: { yui: 1 }, r: [
+        { img: 'yui_laugh' }, ['yui', '움직였다! 아, 근데 잠깐만. 그대로, 그대로.'], ['yui', '웃는 게 낫네요. 훨씬.'] ] },
+      { t: '"안경 벗을까?"', h: { yui: 2 }, r: [
+        ['n', '안경을 벗고 앞머리를 넘겼다. 유이가 연필을 떨어뜨렸다.'], { img: 'yui_shy' },
+        ['yui', '…다시 쓰세요.'], ['do', '이상해?'], ['yui', '아니요. 이거 전체 관람가란 말이에요.'] ] },
+    ] },
+    ['yui', '이 남자, 제 웹툰 주인공으로 써도 돼요? 이름은 도경으로 하고요.'],
+    { c: [
+      { t: '"그거 그냥 나잖아"', h: { yui: 1 }, r: [
+        { img: 'yui_laugh' }, ['yui', '들켰네. 실존 인물 아니라고 써둘게요.'] ] },
+      { t: '"여자 주인공은 누군데?"', h: { yui: 2 }, r: [
+        { img: 'yui_shy' }, ['n', '유이가 스케치북을 덮었다. 너무 빨리.'], ['yui', '미정이요. 미정. 아직 안 정했어요.'] ] },
+      { t: '"그건 좀 부담스러운데"', h: {}, r: [
+        { img: 'yui_pout' }, ['yui', '그럼 안경만 빌릴게요. 안경은 괜찮죠?'] ] },
+    ] },
+  ] },
+  yura: { t: '유라 대사 연습 상대', h: { yura: 1 }, r: [
+    { at: '수요일 밤 11시 50분, 거실' }, { img: 'yura_ev' }, { bgm: 'rain' },
+    ['yura', '내일 광고 촬영인데 상대역이 없네. 앉아 봐요.'],
+    ['yura', '대사는 없어요. 10초 동안 눈만 보면 돼.'],
+    { v: 'yura' }, { bgm: 'flutter' },
+    ['n', '스탠드 하나만 켜진 거실. 시계 소리가 이렇게 컸나.'],
+    { c: [
+      { t: '끝까지 눈을 피하지 않는다', h: { yura: 2 }, r: [
+        ['yura', '…여덟, 아홉, 열.'], { img: 'yura_shy' }, ['n', '먼저 고개를 돌린 건 유라였다.'],
+        ['yura', '이상하다. 보통은 다섯에서 다 도망가는데.'] ] },
+      { t: '다섯에서 고개를 돌린다', h: { yura: 1 }, r: [
+        { img: 'yura_laugh' }, ['yura', '귀 빨개졌다. 정직하네, 사람이.'], ['yura', '놀리는 거 아니에요. 부러워서 그래.'] ] },
+      { t: '"유라 씨, 요즘 잠 못 자죠?"', h: { yura: 2 }, r: [
+        { img: 'yura_pout' }, ['n', '카메라 앞에서 십 년을 버틴 얼굴이, 처음으로 무너졌다.'], ['yura', '…눈만 보랬더니 별걸 다 보네.'] ] },
+    ] },
+    ['yura', '도경 씨는 남 밥만 챙기지 말고 자기도 먹어요. 집주인 명령.'],
+    { c: [
+      { t: '"같이 드실래요? 라면 있는데"', h: { yura: 1 }, r: [
+        { img: 'yura_laugh' }, ['yura', '모델한테 이 시간에?'], ['yura', '…계란 넣어줘요. 두 개.'] ] },
+      { t: '"네, 사장님"', h: { yura: 1 }, r: [
+        { img: 'yura_laugh' }, ['yura', '사장님은 무슨. 누나라고 해요. 아니다, 하지 마.'] ] },
+      { t: '"월세 내는 거예요, 이게"', h: {}, r: [
+        { img: 'yura_shy' }, ['yura', '그래, 월세. …그렇지.'] ] },
+    ] },
+  ] },
+};
+
+const STORY = [
+  { bgm: 'flutter' }, { img: 'sujin_shy' },
+  ['n', '"조금만 더 가까이 와요. …젖잖아요."'],
+  { img: 'yui_shy' }, ['n', '"움직이지 마요. 지금 얼굴, 내가 그리고 있으니까."'],
+  { img: 'ahyun_shy' }, ['n', '"야, 그렇게 보지 마. 나 지금 화장 안 했어."'],
+  { img: 'hyewon_shy' }, ['n', '"…추워서 빨간 거예요. 뭘 봐요."'],
+  { img: 'yura_shy' }, ['n', '"다들 너 좋아하는 거, 몰랐어?"'],
+  ['n', '한집에 여자 다섯, 남자는 나 하나. 그 집 문을 열기 전까지는 정말 몰랐다.'],
+  { at: '화요일 오후 2시, 연희동' }, { img: 'yura' }, { bgm: 'morning' },
+  ['n', '아버지 식당 빚을 다 갚던 날, 통장에 4만 원이 남았다.'],
+  ['n', '그날 저녁 이런 글을 봤다. 「월세 대신 아침밥. 여섯 명분. 요리 되는 분만.」'],
+  ['n', '사기라고 생각했다. 그래서 확인만 하러 왔다. 가방은 들고.'],
+  ['yura', '진짜 왔네. 장난인 줄 알았는데.'],
+  ['do', '저도요.'],
+  ['yura', '방은 1층 끝. 100일 동안 아침만 해줘요. 그럼 월세 안 받아.'],
+  { c: [
+    { t: '"한 끼 드셔보고 정하세요"', h: { yura: 2 }, r: [
+      ['yura', '오, 자신 있나 봐.'], ['yura', '신발 벗어요. 바닥 차니까 저거 신고.'], ['n', '남자 슬리퍼가 있었다. 새 거였다.'] ] },
+    { t: '"왜 하필 100일이에요?"', h: { yura: 1 }, r: [
+      ['yura', '…눈치 빠른 사람 싫은데.'], ['n', '웃으면서 말했는데, 웃는 데 0.5초쯤 걸렸다.'] ] },
+    { t: '"뭐든지 하겠습니다"', h: {}, r: [
+      ['yura', '그런 말 함부로 하지 마요. 나 진짜 시켜.'] ] },
+  ] },
+  { at: '화요일 오후 2시 20분, 계단' }, { img: 'hyewon' },
+  ['hyewon', '언니. 남자라는 말은 없었잖아요.'],
+  ['yura', '요리 되는 분만, 이라고 썼지. 남자 안 된다고는 안 썼고.'],
+  ['hyewon', '저는 반대예요. 목요일 저녁에 투표해요. 과반 안 되면 나가시는 걸로.'],
+  ['n', '여자 다섯 명. 세 표. 이틀.'],
+  { c: [
+    { t: '"지켜야 할 거 있으면 말해주세요"', h: { hyewon: 2 }, r: [
+      ['hyewon', '2층은 노크하고요. 열 시 넘으면 물 쓰지 마시고. 빨래는 섞지 말고.'], ['n', '휴대폰에 받아 적었다.'],
+      ['hyewon', '…진짜 적네.'] ] },
+    { t: '"저도 약속하고 들어온 거라서요"', h: { hyewon: 1, yura: 1 }, r: [
+      ['hyewon', '할 말은 하시네요.'], ['n', '칭찬인지 아닌지 애매했다. 표정을 보니 본인도 모르는 것 같았다.'] ] },
+    { t: '"아침 드셔보면 바뀔걸요?"', h: { ahyun: 1 }, r: [
+      ['hyewon', '저 아침 안 먹어요.'], ['n', '위층 난간에서 누가 "풉" 하고 웃었다.'] ] },
+  ] },
+  { at: '화요일 오후 2시 30분, 거실' }, { img: 'ahyun' },
+  ['ahyun', '나, 방금 웃은 거! 나 윤아현. 스물일곱. 너도지? 말 놓자.'],
+  { c: [
+    { t: '"그래, 아현아"', h: { ahyun: 2 }, r: [
+      ['ahyun', '오, 안 빼네? 합격. 내 표는 거의 네 거야. 거의.'] ] },
+    { t: '"조금만 더 친해지고요"', h: { hyewon: 1 }, r: [
+      ['ahyun', '으, 존댓말 닭살. 일주일 준다.'], ['n', '계단을 올라가던 혜원이 고개를 살짝 끄덕였다.'] ] },
+    { t: '"혹시 방송하는 분 아니에요?"', h: { ahyun: 2 }, r: [
+      ['ahyun', '헐, 봤어? 뭐 봤어? 언제 봤어? 살 빼기 전이야 후야?'], ['n', '한 번에 네 개를 물었다.'] ] },
+  ] },
+  { img: 'yui' },
+  ['n', '아까부터 소파 구석에서 연필 소리가 났다.'],
+  ['yui', '앗. 저 없는 사람이라고 생각하세요.'],
+  { c: [
+    { t: '"나 그린 거야? 봐도 돼?"', h: { yui: 2 }, r: [
+      ['yui', '안경이요. 안경을 그렸는데 사람이 딸려온 거예요.'], ['n', '사람 쪽이 훨씬 공들인 그림이었다.'] ] },
+    { t: '"실물이 낫지?"', h: { yui: 1, ahyun: 1 }, r: [
+      ['yui', '비슷해요. 둘 다 피곤해 보여요.'], ['ahyun', '아 유이야, 제발.'] ] },
+    { t: '"다음엔 먼저 물어봐 줘"', h: { yui: 1, hyewon: 1 }, r: [
+      ['yui', '아… 네. 죄송해요.'], ['yui', '그럼 지금 물어볼게요. 한 장 더 그려도 돼요?'] ] },
+  ] },
+  { at: '화요일 밤 11시 10분, 현관' }, { img: 'sujin' }, { bgm: 'rain' },
+  ['n', '물 마시러 나왔다가 현관에서 마주쳤다. 자기 몸만 한 캐리어를 끌고 있었다.'],
+  ['sujin', '아, 깼어요? 미안해요. 이 집 계단이 꼭 마지막 관문이에요.'],
+  { c: [
+    { t: '말없이 캐리어를 든다', h: { sujin: 2 }, r: [
+      ['sujin', '무거운데, 그거….'], ['n', '2층까지 올라와서야 이름을 물었다.'], ['sujin', '도경 씨. 도경 씨구나. 외웠어요.'] ] },
+    { t: '보리차부터 데운다', h: { sujin: 2 }, r: [
+      ['n', '컵을 두 손으로 쥐고 한참 가만히 있었다.'], ['sujin', '집에 온 거 같네. …집 맞는데.'] ] },
+    { t: '"주무세요" 하고 들어간다', h: {}, r: [
+      ['n', '문 너머로 쿵, 쿵, 쿵. 열네 계단이었다. 나도 모르게 셌다.'] ] },
+  ] },
+  { at: '수요일 아침 6시, 부엌' }, { img: 'kitchen' }, { bgm: 'morning' },
+  ['n', '첫 아침. 냉장고에 달걀 여덟 개, 식은 밥, 딸기, 식빵.'],
+  { c: [
+    { t: '엄마 식당 계란말이', h: { hyewon: 2 }, r: [
+      ['n', '여섯 접시에 똑같이 나눴다. 혜원 자리만 끝까지 비어 있었다.'], ['n', '설거지하려고 보니 그 접시도 비어 있었다.'] ] },
+    { t: '참기름 한 방울 흰죽', h: { sujin: 2 }, r: [
+      { img: 'sujin' }, ['sujin', '비행 다음 날은 이런 거만 들어가는데.'], ['sujin', '누가 말해줬어요? 아무도? …그럼 됐어요.'] ] },
+    { t: '하트로 구운 토스트', h: { ahyun: 2 }, r: [
+      { img: 'ahyun' }, ['ahyun', '하트? 하트야? 나 이거 의미 부여한다?'], ['do', '틀이 그거밖에 없었어.'], ['ahyun', '이미 했어.'] ] },
+    { t: '딸기 샌드위치', h: { yui: 2 }, r: [
+      { img: 'yui' }, ['yui', '단면이 너무 예쁜데요. 저 이거 그리고 먹을래요.'], ['n', '40분 뒤에 먹었다. 빵이 다 말랐는데 맛있다고 했다.'] ] },
+  ] },
+  { img: 'two' },
+  ['yura', '이 집 아침에 사람 소리 나는 거, 되게 오랜만이다.'],
+  ['yura', '오늘 다들 도경 씨 찾던데. 누구한테 갈 거예요?'],
+  { c: ['hyewon', 'sujin', 'ahyun', 'yui', 'yura'].map((k) => ({ ...DATE[k], date: k })) },
+  { at: '목요일 새벽 1시, 부엌' }, { img: 'kitchen_night' }, { bgm: 'rain' },
+  ['n', '투표가 오늘이다. 잠이 안 와서 나왔는데 부엌에 누가 있었다.'],
+  { img: 'hyewon_night' },
+  ['n', '불도 안 켜고, 냉장고 불빛에 서서, 남은 계란말이를 먹고 있었다. 혜원이었다.'],
+  ['n', '볼이 가득한 채로 눈이 마주쳤다.'],
+  { c: [
+    { t: '못 본 척 물만 마신다', h: { hyewon: 2 }, r: [
+      ['do', '컵이 어디 있더라.'], ['hyewon', '…왼쪽이요.'], ['do', '내일은 좀 더 해둘게요. 남아서 아까우니까.'],
+      ['n', '대답은 없었다. 대신 젓가락이 다시 움직이는 소리가 났다.'] ] },
+    { t: '불을 켜고 데워준다', h: { hyewon: 2 }, r: [
+      ['do', '찬 거 먹으면 체해요.'], ['hyewon', '안 먹었어요.'], ['do', '입에 묻었는데.'], ['n', '엄지로 닦아줄 뻔했다. 휴지를 건넸다. 잘한 건지 모르겠다.'] ] },
+    { t: '"아침 안 드신다면서요?"', h: { hyewon: -1 }, r: [
+      ['hyewon', '새벽 한 시가 아침이에요?'], ['n', '논리로는 졌다. 쿵, 하고 방문이 닫혔다.'] ] },
+  ] },
+  { at: '목요일 저녁 8시, 식탁' }, { img: 'kitchen_vote' }, { bgm: 'vote' },
+  ['n', '접은 쪽지 다섯 장. 가방은 이미 싸뒀다. 혹시 몰라서.'],
+  { go: vote },
+];
+
+function votesOf(h) { return { yura: true, hyewon: h.hyewon >= 4, sujin: h.sujin >= 2, ahyun: h.ahyun >= 2, yui: h.yui >= 2 }; }
+function vote(st) {
+  const v = votesOf(st.h), yes = Object.values(v).filter(Boolean).length, r = [];
+  const say = {
+    yura: ['나는 찬성. 밥이 맛있잖아.', ''],
+    ahyun: ['찬성! 당연한 거 아냐? 투표를 왜 해?', '음… 미안. 아직 친하진 않아서.'],
+    yui: ['찬성이요. 아직 옆모습을 못 그렸어요.', '저는 기권이요. 기권은 반대예요? 그럼 반대요.'],
+    sujin: ['찬성. 토요일에 밥 없으면 저 울어요.', '좋은 사람 같긴 한데, 아직 잘 모르겠어요.'],
+    hyewon: ['…찬성이요. 왜요. 뭐요. 다들 왜 봐요.', '저는 처음부터 말했어요. 반대라고.'],
+  };
+  for (const k of ['yura', 'ahyun', 'yui', 'sujin', 'hyewon']) r.push({ img: { yura: 'yura_ev', ahyun: 'ahyun_ev' }[k] || k }, [k, say[k][v[k] ? 0 : 1]]);
+  r.push({ img: 'kitchen_vote' }, ['n', `찬성 ${yes}, 반대 ${5 - yes}.`]);
+  const max = Math.max(...Object.values(st.h));
+  const top = st.h[st.date] === max ? st.date : Object.keys(CAST).find((k) => st.h[k] === max);
+  const e = yes >= 3 ? top : 'out';
+  r.push(...END[e].r, { end: e });
+  return r;
+}
+
+const END = {
+  hyewon: { t: '젓가락 두 벌', r: [
+    { at: '금요일 아침 6시, 부엌' }, { img: 'hyewon' }, { bgm: 'flutter' },
+    ['do', '아침 안 드신다면서요.'], ['hyewon', '안 먹어요. 일찍 깬 거예요.'],
+    ['n', '그러면서 젓가락을 놓았다. 두 벌. 나란히.'], ['hyewon', '…계란말이, 오늘도 해요?'] ] },
+  sujin: { t: '토요일의 한 그릇', r: [
+    { at: '토요일 새벽 5시 50분, 현관' }, { img: 'sujin' }, { bgm: 'flutter' },
+    ['n', '식탁 위에 그릇 하나. 뚜껑을 열자 김이 올라왔다.'], ['sujin', '이거 언제 했어요? 식을까 봐 몇 번 데웠어요?'],
+    ['do', '세 번쯤.'], ['sujin', '…저 다음 달 비행 좀 줄일까 봐요. 도경 씨 때문은 아니고.'], ['n', '사이를 두고 덧붙였다. "조금은 맞고."'] ] },
+  ahyun: { t: '친구라고 하기 싫어서', r: [
+    { at: '금요일 밤 9시, 부엌' }, { img: 'ahyun_ev' }, { bgm: 'flutter' },
+    ['ahyun', '너 내 방송 나올래? 목소리만. 얼굴은 안 돼. 댓글 많아져.'], ['do', '뭐라고 소개할 건데?'],
+    ['ahyun', '그게 문제야. 룸메이트는 좀 그렇고, 친구라고 하기는….'], ['ahyun', '싫더라고. 말해보니까.'] ] },
+  yui: { t: '여자 주인공 미정', r: [
+    { at: '금요일 아침 7시, 거실' }, { img: 'yui' }, { bgm: 'flutter' },
+    ['n', '방문 앞에 그림이 한 장 놓여 있었다. 밥을 푸는 내 뒷모습.'], ['yui', '제목 정했어요. 〈한 명만 고르라고?〉.'],
+    ['n', '그림 구석, 식탁에 단발머리 여자가 연필로 흐리게 그려져 있었다.'], ['yui', '그, 그건 지울 거예요. 아직 안 정했다니까요.'] ] },
+  yura: { t: '100일 뒤에', r: [
+    { at: '목요일 밤 11시, 거실' }, { img: 'yura_ev' }, { bgm: 'rain' },
+    ['yura', '축하해요. 내가 사람은 잘 봐.'], ['n', '유라가 전화를 받으러 창가로 갔다. 목소리를 낮췄는데, 이 집은 방음이 안 된다.'],
+    ['yura', '네. 100일만요. 그 뒤엔 집 넘길게요. …네, 다들 아직 몰라요.'], ['n', '나는 물을 틀고 설거지하는 척했다. 그릇이 없었는데도.'] ] },
+  out: { t: '슬리퍼 한 켤레', r: [
+    { at: '목요일 밤 9시, 현관' }, { img: 'door' }, { bgm: 'rain' },
+    ['n', '가방이 올 때보다 무거웠다. 아현이 딸기를 넣어둔 걸 나중에 알았다.'], ['yura', '슬리퍼는 가져가요. 어차피 도경 씨 거로 산 거라.'],
+    ['n', '대문이 닫혔다. 내일 아침엔 다들 뭘 먹을까. 그게 제일 먼저 궁금했다.'] ] },
+};
+if (typeof module !== 'undefined') module.exports = { STORY, END, CAST, WHO, votesOf };
+
+const $ = (i) => document.getElementById(i);
+const TINT = { yura: '#d9c6ff', sujin: '#a9d0ff', hyewon: '#bfe8b4', ahyun: '#ffb9c6', yui: '#ffe684', do: '#fff', n: '#fff' };
+const ALT = { door: '감나무가 있는 붉은 벽돌집 대문', kitchen: '아침 부엌', kitchen_night: '불 켜진 밤 부엌, 빈 식탁', kitchen_vote: '밤, 접은 쪽지 다섯 장이 놓인 식탁', two: '아침 식탁의 유라', hyewon_night: '냉장고 불빛 앞에서 계란말이를 먹다 들킨 혜원' };
+const mem = { get(k) { try { return JSON.parse(localStorage.getItem(k)); } catch { return null; } }, set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} } };
+const esc = (s) => s.replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
+const still = matchMedia('(prefers-reduced-motion:reduce)').matches;
+
+// 주인공 이름: 이야기에는 '도경'으로 적고, 보여줄 때 고른 이름과 알맞은 조사로 바꾼다
+const NAMES = ['면식', '도영', '은성', '정훈', '현욱'];
+let me = mem.get('asbName2') || NAMES[0];
+function nm(t) {
+  const code = me.charCodeAt(me.length - 1) - 0xAC00;
+  const last = code >= 0 && code < 11172 ? code % 28 : 0;
+  const pair = { 이: '가', 은: '는', 을: '를', 과: '와' };
+  return t.replace(/도경(으로|이(?=[ .,?!])|은(?=[ .,?!])|을(?=[ .,?!])|과(?=[ .,?!]))?/g, (_, j) => {
+    if (!j) return me;
+    if (j === '으로') return me + (last && last !== 8 ? '으로' : '로');
+    return me + (last ? j : pair[j]);
+  });
+}
+let editing = false; // 이름을 직접 적는 중 (확정을 눌러야 시작 버튼이 나온다)
+function setName(v) { me = v.trim().slice(0, 6) || NAMES[0]; mem.set('asbName2', me); editing = false; names(); }
+function names() {
+  const own = !NAMES.includes(me);
+  const chip = (n, on, x) => `<button type="button" ${x || ''} aria-pressed="${on}" class="${on ? 'on' : ''}">${esc(n)}</button>`;
+  $('names').innerHTML = NAMES.map((n) => chip(n, !editing && n === me)).join('') + chip(own && !editing ? me : '직접 입력', editing || own, 'data-own');
+  $('nameF').hidden = !editing;
+  offer();
+}
+
+// 소리: 끊김 없이 반복하도록 웹오디오로 재생하고, 안 되면 보통 재생기로
+let ac, gain, node, tune = null, plain, quiet = mem.get('asbMute') === true;
+const bufs = {};
+function wake() {
+  if (!ac && window.AudioContext) { ac = new AudioContext(); gain = ac.createGain(); gain.gain.value = 0; gain.connect(ac.destination); }
+  ac?.resume();
+}
+const buf = (k) => bufs[k] ??= fetch(`snd/${k}.mp3`).then((r) => { if (!r.ok) throw 0; return r.arrayBuffer(); }).then((b) => ac.decodeAudioData(b));
+const level = () => (quiet || document.hidden ? 0 : st?.cur?.v ? .22 : .5);
+function setLevel(sec) { if (gain) gain.gain.setTargetAtTime(level(), ac.currentTime, sec / 3); if (plain) { plain.volume = level(); plain.muted = !level(); } $('vid').muted = quiet; $('snd').className = quiet ? 'off' : ''; }
+async function bgm(k) {
+  if (k === tune) return setLevel(.6);
+  tune = k; wake();
+  try {
+    const b = await buf(k); if (tune !== k) return;
+    const was = node, t = ac.currentTime;
+    if (was) { gain.gain.setTargetAtTime(0, t, .25); await new Promise((r) => setTimeout(r, 650)); was.stop(); if (tune !== k) return; }
+    node = ac.createBufferSource(); node.buffer = b; node.loop = true; node.connect(gain); node.start();
+  } catch { if (tune === k) { plain ??= new Audio(); plain.loop = true; plain.src = `snd/${k}.mp3`; plain.play().catch(() => {}); } }
+  setLevel(1.2);
+}
+async function ding(k) { if (quiet) return; try { const b = await buf(k), s = ac.createBufferSource(), g = ac.createGain(); g.gain.value = .4; s.buffer = b; s.connect(g).connect(ac.destination); s.start(); } catch {} }
+
+let st, moves, typing, full, playing = false;
+
+// 진행 기록(moves)만 저장하고, 다시 재생해서 이어하기와 뒤로를 만든다
+function fresh() { return { q: [...STORY], h: { hyewon: 0, sujin: 0, ahyun: 0, yui: 0, yura: 0 }, met: new Set(), img: 'door', vid: null, bgm: null, at: '', cur: null, log: [], date: null, gain: null }; }
+function move(s, pick) {
+  s.gain = null; s.cut = false;
+  if (s.cur && s.cur.c) {
+    const o = s.cur.c[pick];
+    for (const k in o.h) s.h[k] = Math.max(0, s.h[k] + o.h[k]);
+    s.gain = o.h;
+    if (o.date) s.date = o.date;
+    s.log.push(['me', o.t]);
+    s.q.unshift(...o.r);
+  }
+  for (;;) {
+    const x = s.q.shift();
+    if (typeof x.at === 'string') { s.at = x.at; s.cut = true; continue; }
+    if (x.bgm) { s.bgm = x.bgm; continue; }
+    if (x.img) { s.img = x.img; s.vid = null; const w = x.img.split('_')[0]; if (CAST[w]) s.met.add(w); continue; }
+    if (x.go) { s.q.unshift(...x.go(s)); continue; }
+    s.cur = x;
+    if (x.v) s.vid = x.v;
+    if (Array.isArray(x)) s.log.push(x);
+    return;
+  }
+}
+function play(list) { st = fresh(); moves = []; for (const m of list) { move(st, m); moves.push(m); } }
+function save() { mem.set('asb3', st.cur.end ? null : moves); }
+function next(pick) { move(st, pick); moves.push(pick ?? 0); save(); draw(true); }
+
+function picture() {
+  const src = `img/${st.img}.jpg`, pic = $('pic');
+  if (pic.getAttribute('src') !== src) {
+    $('old')?.remove();
+    if (pic.src && !still) { const o = pic.cloneNode(); o.id = 'old'; pic.after(o); setTimeout(() => o.remove(), 480); }
+    pic.src = $('wide').src = src;
+    pic.alt = ALT[st.img] || CAST[st.img.split('_')[0]].name;
+  }
+}
+function movie() {
+  const v = $('vid'), now = st.cur.v, want = st.vid || st.q.slice(0, 14).find((x) => x.v)?.v;
+  if (want && v.dataset.k !== want) { v.dataset.k = want; v.src = `vid/${want}.mp4`; v.load(); }
+  v.className = st.vid ? 'on' : '';
+  v.onended = null;
+  if (now) {
+    v.currentTime = 0; v.muted = quiet;
+    v.onended = () => { if (st.cur.v === now) next(); };
+    v.play().catch(() => { v.muted = true; v.play().catch(() => { if (st.cur.v === now) next(); }); });
+  } else {
+    v.pause();
+    if (st.vid && !v.ended) { const end = () => { if (v.duration) v.currentTime = v.duration - .05; }; v.readyState ? end() : v.onloadedmetadata = end; }
+  }
+}
+function draw(anim) {
+  const x = st.cur;
+  picture(); movie(); $('at').textContent = st.at;
+  if (st.bgm) bgm(st.bgm);
+  if (anim && st.cut && !still) { const d = $('dark'); d.className = ''; void d.offsetWidth; d.className = 'go'; }
+  clearInterval(typing); typing = 0;
+  if (anim && st.gain) for (const k in st.gain) {
+    const s = document.createElement('span'), v = st.gain[k];
+    s.innerHTML = v > 0 ? `${WHO[k]} <b>${'♥'.repeat(v)}</b>` : `${WHO[k]} 삐짐`;
+    $('pop').append(s); setTimeout(() => s.remove(), 2200); ding(v > 0 ? 'up' : 'down');
+  }
+  $('undo').disabled = moves.length < 2;
+  $('low').hidden = !!(x.v || x.end);
+  if (x.end) return finish(x.end);
+  if (x.v) return;
+  const c = !!x.c;
+  $('talk').hidden = c; $('picks').hidden = !c;
+  if (c) { $('picks').innerHTML = x.c.map((o, i) => `<button data-i="${i}">${esc(nm(o.t))}</button>`).join(''); return; }
+  $('name').textContent = nm(WHO[x[0]]); $('name').style.color = TINT[x[0]];
+  $('talk').className = x[0] === 'n' ? 'n' : '';
+  full = nm(x[1]);
+  if (!anim || still) { $('box').textContent = full; $('more').hidden = false; return; }
+  let i = 0; $('box').textContent = ''; $('more').hidden = true;
+  typing = setInterval(() => { $('box').textContent = full.slice(0, ++i); if (i >= full.length) done(); }, 30);
+}
+function done() { clearInterval(typing); typing = 0; $('box').textContent = full; $('more').hidden = false; }
+function tap() {
+  if (!playing || st.cur.c || st.cur.end || $('dlg').open || $('fin').open) return;
+  if (typing) return done();
+  next();
+}
+function begin(list) {
+  try { play(list); } catch { play([0]); }
+  wake(); playing = true; $('title').hidden = true; $('game').hidden = false; if ($('fin').open) $('fin').close(); if (moves.length > 1) save();
+  try { if (!history.state?.asb) history.pushState({ asb: 1 }, ''); } catch {}
+  draw(true);
+}
+// 첫 화면으로: 휴대폰 뒤로가기를 눌러도 게임이 닫히지 않고 여기로 온다
+function home() {
+  playing = false; clearInterval(typing); typing = 0;
+  $('vid').onended = null; $('vid').pause();
+  tune = null; try { node?.stop(); } catch {} node = null; plain?.pause();
+  if ($('dlg').open) $('dlg').close(); if ($('fin').open) $('fin').close();
+  $('game').hidden = true; $('title').hidden = false; offer();
+}
+// 하던 게임이 있으면 '이어서 하기'를 큰 버튼으로
+function offer() {
+  const has = !!mem.get('asb3'), a = $('cont'), b = $('start');
+  a.hidden = editing || !has; b.hidden = editing; a.className = 'go'; b.className = has ? 'sub' : 'go'; b.textContent = has ? '처음부터 하기' : '벨을 누른다';
+}
+addEventListener('popstate', () => {
+  if (!playing) return;
+  if ($('dlg').open) { $('dlg').close(); try { history.pushState({ asb: 1 }, ''); } catch {} return; }
+  home();
+});
+function finish(e) {
+  const got = new Set(mem.get('asbEnds') || []); got.add(e); mem.set('asbEnds', [...got]);
+  $('finT').textContent = END[e].t;
+  $('finP').textContent = e === 'out' ? '세 표를 못 채웠다. 어디서부터 틀렸을까.' : `1장 끝. ${CAST[e].name} 편.`;
+  $('ends').innerHTML = Object.keys(END).map((k) => got.has(k) ? `<li class="got">${END[k].t}</li>` : '<li>?</li>').join('');
+  setTimeout(() => { if (playing && st.cur.end && !$('fin').open) $('fin').showModal(); }, 500);
+}
+
+// 시작을 누르면 화면을 꽉 채운다 (지원하지 않는 휴대폰에서는 버튼을 숨기고 그대로 진행)
+const root = document.documentElement, canFull = !!(document.fullscreenEnabled && root.requestFullscreen);
+const fill = () => { if (canFull && !document.fullscreenElement) root.requestFullscreen({ navigationUI: 'hide' }).catch(() => { $('fullB').hidden = true; }); };
+$('fullB').hidden = !canFull;
+$('fullB').onclick = () => document.fullscreenElement ? document.exitFullscreen() : fill();
+
+
+$('names').onclick = (e) => {
+  const b = e.target.closest('button'); if (!b) return;
+  if (!('own' in b.dataset)) return setName(b.textContent);
+  editing = true; $('myName').value = NAMES.includes(me) ? '' : me; names(); $('myName').focus();
+};
+$('nameF').onsubmit = (e) => { e.preventDefault(); const v = $('myName').value; if (v.trim()) setName(v); else $('myName').focus(); };
+setName(me);
+$('start').onclick = () => { fill(); begin([0]); };
+$('cont').onclick = () => { fill(); begin(mem.get('asb3') || [0]); };
+$('again').onclick = () => begin([0]);
+$('last').onclick = () => {
+  const s = fresh(); let at = 1;
+  moves.forEach((m, i) => { move(s, m); if (s.cur.c) at = i + 1; });
+  begin(moves.slice(0, at));
+};
+$('undo').onclick = () => { if (moves.length > 1) { let n = moves.length - 1; play(moves.slice(0, n)); while (st.cur.v && n > 1) play(moves.slice(0, --n)); save(); draw(false); } };
+$('snd').onclick = () => { quiet = !quiet; mem.set('asbMute', quiet); wake(); setLevel(.2); };
+$('picks').onclick = (e) => { const b = e.target.closest('button'); if (b) next(+b.dataset.i); };
+$('game').onclick = (e) => { if (!e.target.closest('button')) tap(); };
+addEventListener('keydown', (e) => { if ((e.key === ' ' || e.key === 'Enter') && !e.target.closest('button,input')) { e.preventDefault(); if (!e.repeat) tap(); } });
+document.addEventListener('visibilitychange', () => { if (playing) setLevel(.2); });
+$('close').onclick = () => $('dlg').close();
+$('fin').addEventListener('cancel', (e) => e.preventDefault());
+$('memoB').onclick = () => {
+  const seen = Object.keys(CAST).filter((k) => st.met.has(k));
+  $('dlgIn').innerHTML = '<h2>수첩</h2>' + seen.map((k) => `<div class="who"><img src="img/face_${k}.jpg" alt=""><div>${CAST[k].name} <small>${CAST[k].job}</small><br><i role="img" aria-label="호감도 ${st.h[k]}">${'♥'.repeat(Math.min(9, st.h[k])) || '<small>아직 모르는 사이</small>'}</i><span class="pen">${CAST[k].memo}</span></div></div>`).join('')
+    + '<h2>오간 말</h2>' + st.log.slice(-30).map(([w, t]) => w === 'me' ? `<div class="log me">▸ ${esc(nm(t))}</div>` : `<div class="log">${WHO[w] ? `<b>${esc(nm(WHO[w]))}</b>` : ''}${esc(nm(t))}</div>`).join('');
+  $('dlg').showModal(); $('dlg').scrollTop = 0;
+};
+
+for (const k of ['door', 'yura', 'hyewon', 'ahyun', 'yui', 'sujin', 'kitchen']) new Image().src = `img/${k}.jpg`;
+const hot = window.claude?.hot;
+hot?.snapshot?.(() => ({ m: playing ? moves : null, name: me }));
+const boot = (d) => { if (d?.name) setName(d.name); offer(); if (d?.m) begin(d.m); };
+hot?.ready ? hot.ready(boot) : boot(hot?.data);
+}
+</script>
+</body>
+</html>
